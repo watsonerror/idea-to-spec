@@ -29,6 +29,8 @@ Work through the steps in order. Each depends on the one before: the schema depe
 
 **Mark the source of every input.** Label each layer 1 slot, the journey, the schema and the stack as **Supplied** (the submitter said it) or **Generated** (you produced it, and the submitter selected it or still needs to confirm it). Readers need to know which parts are the submitter's and which are yours.
 
+**Log every decision.** When you or a person makes a decision, add it to the idea's decision log right away. See "Decision log" below.
+
 **Ask only about what is open.** Don't re-ask what the idea already answers. Keep each round to three questions or fewer so the submitter isn't facing a form. If you have a tool for structured questions, use it.
 
 **Write for the people who build.** Use plain language and short sentences, with no em-dashes. Acceptance criteria should be explicit enough that a build team can work from them without coming back to ask what was meant.
@@ -185,6 +187,37 @@ Check the spec four ways and record each result in the spec.
 
 If a check fails or anything is still unclear, run a discovery session. Ask questions, tie each one to the check or gap it resolves, and note who can answer it (the submitter or the build team). Update the spec with the answers and validate again.
 
+## Decision log
+
+Keep one decision log per idea, from the first decision to the last. It lets anyone see later what was decided, why, and whether a person or an AI decided it. Start the file with the first decision, and add each row when the decision is made. Reasons are lost if you rebuild the log at the end.
+
+```markdown
+# Decision log: <idea token>
+
+| ID | Date | Decision | Why | Decided by | Status | Source |
+|---|---|---|---|---|---|---|
+| D-1 | <YYYY-MM-DD> | <What was chosen, and any real alternative that was rejected> | <The reason given> | <Person: name, or AI: name> | <Status> | <Where it shows: file and section, conversation, issue> |
+```
+
+**What to log.** Any choice that changes the problem statement, the journey, the schema, the stack, the use case, the spec or how the project is run. Typical entries are a deferred solution, the journey and schema options selected, the stack, the finance classification, a user story you added yourself and an item ruled out of scope. Don't log answers that only supply facts, such as a ticket count.
+
+**Decided by.** Use `Person: <name>` for a person's decision and `AI: <name>` for your own. When you suggested it and a person chose it, use `Person: <name> (AI suggested)`. If you don't know the person's name, use their role.
+
+**Why.** Record the reason that was given. If a person gave none, write "Not stated". Don't guess.
+
+**Status.** Use one of these four:
+
+| Status | Meaning |
+|---|---|
+| Proposed | You suggested it and a person still needs to confirm it |
+| In effect | It is being followed now |
+| Rejected | It was proposed and a person said no |
+| Superseded by D-n | A later decision replaced it |
+
+Number the rows in order and never reuse or delete one. When a person answers a proposal, update its status and "Decided by". When a decision changes, add a new row and mark the old one "Superseded by D-n".
+
+If the idea already has a decision log, read it first and continue its numbering. Don't reopen a decision that is in effect unless something has changed.
+
 ## Files
 
 Name every generated file `<idea_token>.<artifact_type>.md`. One token per idea and a fixed list of artifact types keep an idea's files together and make them easy to find by pattern, such as `password-reset-auto-assign.*` for one idea or `*.spec.md` for every spec.
@@ -196,13 +229,14 @@ Name every generated file `<idea_token>.<artifact_type>.md`. One token per idea 
 - Keep it once assigned, even if the use case title changes later. Other files and people will already refer to it.
 - If another idea already uses the token, choose a more specific one.
 
-**Artifact type.** Use one of these three:
+**Artifact type.** Use one of these four:
 
 | Artifact type | File | Contents |
 |---|---|---|
 | `layers` | `<idea_token>.layers.md` | The idea as submitted, its idea token, both gate results, the layer 1 statement, the journey, the schema and the technical review. The spec's step numbers and data references point here. |
 | `use-case` | `<idea_token>.use-case.md` | Artifact 1. |
 | `spec` | `<idea_token>.spec.md` | Artifact 2. |
+| `decision-log` | `<idea_token>.decision-log.md` | Each decision, why it was made and whether a person or an AI made it. |
 
 If a new kind of artifact is ever needed, add it to this table before using it, so the table stays the one place that defines the names.
 
