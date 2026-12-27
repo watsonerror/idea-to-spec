@@ -1,1 +1,85 @@
-# idea-to-spec
+# Idea to spec
+
+A process, packaged as an AI skill, that takes a raw idea to two markdown artifacts: a use case with an ROI estimate and a spec with user stories.
+
+The idea passes two quality gates on the way. Each gate stays closed until its layer is defined, and the assistant asks follow-up questions to close it. Nothing reaches a build team until its problem can be checked, its value can be calculated and its requirements are specific enough to build from.
+
+## How it works
+
+1. **Idea.** The submitter shares an idea in free text.
+2. **Idea quality gate.** Follow-up questions until the problem statement is verifiable.
+3. **Layer 1: problem statement.** "We believe that <user> struggles with <problem> and <solution> will help resolve it, where success will have the following measurable results <value / ROI with analytics plan to measure it>."
+4. **Technical quality gate.** Follow-up questions until the technical requirements are actionable.
+5. **Layer 2: technical requirements.** A user journey and a data schema. If the submitter defers to the AI, it generates options and the submitter selects one.
+6. **Technical review.** A review of the journey and schema, with a tech stack recommendation unless the stack is already set.
+7. **Use case.** Title, description, current situation, desired state, value prop, analytics plan, ROI and finance classification (cost savings or cost avoidance).
+8. **Spec.** User stories with acceptance criteria, and an explicit out-of-scope list.
+9. **Validation.** Four checks on the spec, then a discovery session if anything is still unclear.
+
+## What's in this repo
+
+```
+README.md
+idea-to-spec/
+  SKILL.md
+docs/
+  idea-to-spec.layers.md
+  idea-to-spec.use-case.md
+  idea-to-spec.spec.md
+```
+
+| Path | What it is |
+|---|---|
+| `idea-to-spec/SKILL.md` | The skill. Instructions an AI assistant follows to run the process. |
+| `docs/idea-to-spec.layers.md` | The process run on itself: gate results, layer 1, layer 2 and the technical review. |
+| `docs/idea-to-spec.use-case.md` | The use case for this process. |
+| `docs/idea-to-spec.spec.md` | The spec for this process: 14 user stories, out of scope, validation result and open questions. |
+
+## Using the skill
+
+Put the `idea-to-spec` folder wherever your AI assistant loads skills from. Keep the folder name, since it matches the skill's name.
+
+Then share an idea and ask for it to be developed. For example:
+
+- "Here's an idea: auto-assign password reset tickets so people stop waiting. Run it through idea to spec."
+- "Turn this idea into a use case and a spec."
+- "What's the ROI on this, and is it cost avoidance or cost savings?"
+
+The assistant asks follow-up questions, a few at a time, until each gate passes. It then writes three files for the idea, named as described below.
+
+## File naming
+
+Every generated file is named `<idea_token>.<artifact_type>.md`.
+
+- **Idea token:** two to five lowercase words joined by hyphens, assigned when the idea is first captured and kept for the life of the idea. Letters, digits and hyphens only. No dots, because the dot separates the token from the artifact type.
+- **Artifact type:** one of `layers`, `use-case` or `spec`.
+
+| File | Contents |
+|---|---|
+| `<idea_token>.layers.md` | Gate results, layer 1, layer 2 and the technical review |
+| `<idea_token>.use-case.md` | The use case |
+| `<idea_token>.spec.md` | The spec |
+
+For example, the idea token for this process is `idea-to-spec`, so its files are `idea-to-spec.layers.md`, `idea-to-spec.use-case.md` and `idea-to-spec.spec.md`. This makes it easy to list everything for one idea (`idea-to-spec.*`) or every spec in a folder (`*.spec.md`).
+
+## Rules the skill follows
+
+- **No invented inputs.** If the submitter didn't say it, the assistant asks. If an ROI input is missing, it lists what is missing and states no figure.
+- **Supplied or Generated.** Every input is marked as coming from the submitter or from the AI.
+- **Gates block.** The use case is not generated until both gates pass.
+- **Drafts are labeled.** If you ask for output before a gate passes, each file is marked Draft and lists the questions that would close the gate.
+
+## ROI and finance classification
+
+- **Automation value:** task volume × minutes per task × rate per minute
+- **Consumer value:** units available × price × estimated demand
+- **ROI (year 1):** (annual value − total year-1 cost) ÷ total year-1 cost × 100
+- **Payback period:** one-time cost ÷ (monthly value − monthly run cost)
+- **Cost savings:** actual spend goes down against a budget or baseline.
+- **Cost avoidance:** future spend is prevented, or time is recovered without lowering a budget line.
+
+## Status
+
+The files in `docs/` are a draft. When the process was run on itself, the idea quality gate stayed open: the user and the problem were inferred, and no measurable results were stated. The use case has no ROI figure for the same reason. The seven open questions are listed at the end of `docs/idea-to-spec.spec.md`.
+
+The skill has not yet been tested on a new idea.
