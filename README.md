@@ -47,11 +47,11 @@ Then share an idea and ask for it to be developed. For example:
 - "Turn this idea into a use case and a spec."
 - "What's the ROI on this, and is it cost avoidance or cost savings?"
 
-The assistant asks follow-up questions, a few at a time, until each gate passes. It then writes the layers record, the use case and the spec. A fourth file, the decision log, is kept from the first decision onward. All four are named as described below.
+The assistant asks follow-up questions, a few at a time, until each gate passes. It then writes the layers record, the use case and the spec. A fourth file, the decision log, is kept from the first decision onward. All four are saved in your project's `docs/` folder and named as described below.
 
-## File naming
+## File location and naming
 
-Every generated file is named `<idea_token>.<artifact_type>.md`.
+Every generated file is saved as `docs/<idea_token>.<artifact_type>.md` in the project you are working in. The skill creates `docs/` if it doesn't exist, and uses another folder only if you ask for one.
 
 - **Idea token:** two to five lowercase words joined by hyphens, assigned when the idea is first captured and kept for the life of the idea. Letters, digits and hyphens only. No dots, because the dot separates the token from the artifact type.
 - **Artifact type:** one of `layers`, `use-case`, `spec` or `decision-log`.
