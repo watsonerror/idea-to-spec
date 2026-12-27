@@ -5,7 +5,7 @@ description: Take a raw idea through two quality gates to a verifiable problem s
 
 # Idea to spec
 
-Turn a raw idea into two markdown artifacts: a use case and a spec.
+Turn a raw idea into two markdown artifacts: a use case and a spec. Save every file you generate in the project's `docs/` folder (see "Files" below).
 
 The idea passes through two quality gates on the way. A gate stays closed until its layer is defined, and you close it by asking follow-up questions. The gates exist so that nothing reaches a build team until its problem can be checked, its value can be calculated and its requirements are specific enough to build from.
 
@@ -90,7 +90,7 @@ Mark the review Generated. If the user names a person who reviews or signs off, 
 
 ## Step 4: Use case
 
-Generate the use case once both gates pass. Output it as markdown with these headings:
+Generate the use case once both gates pass. Save it as `docs/<idea_token>.use-case.md` with these headings:
 
 ```markdown
 # <Title: under 140 characters, written for a technical audience>
@@ -142,7 +142,7 @@ Time saved is cost avoidance unless it removes real spend, such as a license, a 
 
 ## Step 5: Spec
 
-The use case feeds the spec. Build the spec from the use case, the technical requirements and the user journey. Output it as markdown:
+The use case feeds the spec. Build the spec from the use case, the technical requirements and the user journey. Save it as `docs/<idea_token>.spec.md`:
 
 ```markdown
 # Spec: <use case title>
@@ -189,7 +189,7 @@ If a check fails or anything is still unclear, run a discovery session. Ask ques
 
 ## Decision log
 
-Keep one decision log per idea, from the first decision to the last. It lets anyone see later what was decided, why, and whether a person or an AI decided it. Start the file with the first decision, and add each row when the decision is made. Reasons are lost if you rebuild the log at the end.
+Keep one decision log per idea, from the first decision to the last. It lets anyone see later what was decided, why, and whether a person or an AI decided it. Start the file, `docs/<idea_token>.decision-log.md`, with the first decision, and add each row when the decision is made. Reasons are lost if you rebuild the log at the end.
 
 ```markdown
 # Decision log: <idea token>
@@ -220,7 +220,14 @@ If the idea already has a decision log, read it first and continue its numbering
 
 ## Files
 
-Name every generated file `<idea_token>.<artifact_type>.md`. One token per idea and a fixed list of artifact types keep an idea's files together and make them easy to find by pattern, such as `password-reset-auto-assign.*` for one idea or `*.spec.md` for every spec.
+**Folder.** Save every generated file directly in `docs/`, at the top level of the project you are working in. This includes drafts and the decision log.
+
+- Create `docs/` if it doesn't exist.
+- If there is no project, create `docs/` in the folder where you save files for the user.
+- Use another folder only if the user asks for one.
+- When you hand over a file, give its path, such as `docs/password-reset-auto-assign.spec.md`.
+
+**File name.** Name every generated file `<idea_token>.<artifact_type>.md`. One token per idea and a fixed list of artifact types keep an idea's files together and make them easy to find by pattern, such as `password-reset-auto-assign.*` for one idea or `*.spec.md` for every spec.
 
 **Idea token.** Assign it when the idea is first captured, and use it for every file that idea produces.
 

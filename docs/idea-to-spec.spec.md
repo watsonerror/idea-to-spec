@@ -171,6 +171,7 @@ As the spec owner, I want every generated file named `<idea_token>.<artifact_typ
 - **Data:** Idea, Use case, Spec, Decision
 - **Acceptance criteria:**
   - Every file the process generates is named `<idea_token>.<artifact_type>.md`.
+  - Every file is saved directly in `docs/`, at the top level of the project the process is used in. The folder is created if it doesn't exist. Another folder is used only if the user asks for one.
   - The idea token is two to five lowercase words joined by hyphens. It uses letters, digits and hyphens only, with no dots.
   - The token is assigned when the idea is first captured, is unique to that idea and does not change afterwards.
   - The artifact type is one of `layers`, `use-case`, `spec` or `decision-log`.
