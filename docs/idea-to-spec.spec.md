@@ -168,14 +168,32 @@ This story is Generated. You did not ask for it. Remove it if you don't want it.
 As the spec owner, I want every generated file named `<idea_token>.<artifact_type>.md`, so that an idea's files stay together and can be found by pattern.
 
 - **Journey step:** 1, 7, 8
-- **Data:** Idea, Use case, Spec
+- **Data:** Idea, Use case, Spec, Decision
 - **Acceptance criteria:**
   - Every file the process generates is named `<idea_token>.<artifact_type>.md`.
   - The idea token is two to five lowercase words joined by hyphens. It uses letters, digits and hyphens only, with no dots.
   - The token is assigned when the idea is first captured, is unique to that idea and does not change afterwards.
-  - The artifact type is one of `layers`, `use-case` or `spec`.
-  - One idea produces `<idea_token>.layers.md`, `<idea_token>.use-case.md` and `<idea_token>.spec.md`.
+  - The artifact type is one of `layers`, `use-case`, `spec` or `decision-log`.
+  - One idea produces `<idea_token>.layers.md`, `<idea_token>.use-case.md`, `<idea_token>.spec.md` and `<idea_token>.decision-log.md`.
   - A new artifact type is added to the list before any file uses it.
+
+### US-15: Keep a decision log
+
+As the spec owner, I want every decision logged with who made it, whether a person or an AI, so that anyone can see later what was decided and why.
+
+- **Journey step:** 1 to 9
+- **Data:** Decision
+- **Acceptance criteria:**
+  - Each idea has one decision log, in a file named `<idea_token>.decision-log.md`. It is created with the first decision.
+  - A decision is logged when a choice changes the problem statement, the journey, the schema, the stack, the use case, the spec or how the project is run. Answers to gate questions that only supply facts are not logged.
+  - The row is added when the decision is made, not reconstructed at the end.
+  - Each row has an ID, date, decision, reason, who decided, status and source.
+  - IDs run D-1, D-2 and so on, and are never reused.
+  - "Decided by" reads `Person: <name>` or `AI: <name>`. When an AI suggested it and a person chose it, it reads `Person: <name> (AI suggested)`.
+  - The status is Proposed, In effect, Rejected or Superseded by D-n.
+  - An AI choice that needs a person's confirmation is Proposed until that person answers.
+  - If no reason was given, the row says "Not stated".
+  - Rows are never deleted. A changed decision gets a new row, and the old row is marked "Superseded by D-n".
 
 ## Out of scope
 
@@ -189,7 +207,7 @@ As the spec owner, I want every generated file named `<idea_token>.<artifact_typ
 
 | Check | Result |
 |---|---|
-| Coverage | Pass. Journey steps 1 to 9 each have a story. |
+| Coverage | Pass. Journey steps 1 to 9 each have a story. US-15 applies at every step. |
 | Traceability | Pass, with one flag. US-13 traces to an assumption I made, not to something you said. |
 | Data | Pass against the generated records. Provisional until you select a schema option. |
 | Testability | Pass. Every story has acceptance criteria. |

@@ -26,7 +26,7 @@ docs/
   idea-to-spec.layers.md
   idea-to-spec.use-case.md
   idea-to-spec.spec.md
-  decision-log.md
+  idea-to-spec.decision-log.md
 ```
 
 | Path | What it is |
@@ -34,8 +34,8 @@ docs/
 | `idea-to-spec/SKILL.md` | The skill. Instructions an AI assistant follows to run the process. |
 | `docs/idea-to-spec.layers.md` | The process run on itself: gate results, layer 1, layer 2 and the technical review. |
 | `docs/idea-to-spec.use-case.md` | The use case for this process. |
-| `docs/idea-to-spec.spec.md` | The spec for this process: 14 user stories, out of scope, validation result and open questions. |
-| `docs/decision-log.md` | Decisions about this project, each marked as made by a person or an AI. |
+| `docs/idea-to-spec.spec.md` | The spec for this process: 15 user stories, out of scope, validation result and open questions. |
+| `docs/idea-to-spec.decision-log.md` | Decisions about this project, each marked as made by a person or an AI. |
 
 ## Using the skill
 
@@ -47,27 +47,29 @@ Then share an idea and ask for it to be developed. For example:
 - "Turn this idea into a use case and a spec."
 - "What's the ROI on this, and is it cost avoidance or cost savings?"
 
-The assistant asks follow-up questions, a few at a time, until each gate passes. It then writes three files for the idea, named as described below.
+The assistant asks follow-up questions, a few at a time, until each gate passes. It then writes the layers record, the use case and the spec. A fourth file, the decision log, is kept from the first decision onward. All four are named as described below.
 
 ## File naming
 
 Every generated file is named `<idea_token>.<artifact_type>.md`.
 
 - **Idea token:** two to five lowercase words joined by hyphens, assigned when the idea is first captured and kept for the life of the idea. Letters, digits and hyphens only. No dots, because the dot separates the token from the artifact type.
-- **Artifact type:** one of `layers`, `use-case` or `spec`.
+- **Artifact type:** one of `layers`, `use-case`, `spec` or `decision-log`.
 
 | File | Contents |
 |---|---|
 | `<idea_token>.layers.md` | Gate results, layer 1, layer 2 and the technical review |
 | `<idea_token>.use-case.md` | The use case |
 | `<idea_token>.spec.md` | The spec |
+| `<idea_token>.decision-log.md` | Each decision, why it was made and whether a person or an AI made it |
 
-For example, the idea token for this process is `idea-to-spec`, so its files are `idea-to-spec.layers.md`, `idea-to-spec.use-case.md` and `idea-to-spec.spec.md`. This makes it easy to list everything for one idea (`idea-to-spec.*`) or every spec in a folder (`*.spec.md`).
+For example, the idea token for this process is `idea-to-spec`, so its files are `idea-to-spec.layers.md`, `idea-to-spec.use-case.md`, `idea-to-spec.spec.md` and `idea-to-spec.decision-log.md`. This makes it easy to list everything for one idea (`idea-to-spec.*`) or every spec in a folder (`*.spec.md`).
 
 ## Rules the skill follows
 
 - **No invented inputs.** If the submitter didn't say it, the assistant asks. If an ROI input is missing, it lists what is missing and states no figure.
 - **Supplied or Generated.** Every input is marked as coming from the submitter or from the AI.
+- **Decisions are logged.** Every decision goes in the idea's decision log when it is made, with who made it.
 - **Gates block.** The use case is not generated until both gates pass.
 - **Drafts are labeled.** If you ask for output before a gate passes, each file is marked Draft and lists the questions that would close the gate.
 

@@ -20,6 +20,7 @@ A layered process that takes a raw idea to a use case and then a spec.
 - Once the inputs pass the gates, a use case is generated in markdown: title, description, current situation, desired state, value prop, analytics plan, ROI and finance classification.
 - The use case feeds a spec: user stories and what is out of scope. A discovery session with questions follows if the spec is still unclear after validation.
 - Generated files are named `<idea_token>.<artifact type>.md`.
+- Decisions made by a person or an AI are kept in a decision log for each project. (Added 2026-12-27)
 
 ## Idea quality gate
 
@@ -71,7 +72,9 @@ Steps are Supplied unless marked.
 8. The spec is generated from the technical requirements and the user journey: user stories and an out-of-scope list.
 9. The spec is validated. If it is still unclear, a discovery session with questions follows and the spec is updated.
 
-**End state:** two markdown artifacts, the use case and the spec.
+**At every step:** a decision made by the submitter, another person or the AI is added to the idea's decision log when it is made. (Supplied)
+
+**End state:** two markdown artifacts, the use case and the spec, with the layers record and the decision log behind them.
 
 **Exceptions:**
 
@@ -93,6 +96,7 @@ The records are the same in both options. The options differ in where they live.
 | Use case | idea id, the eight headings, ROI inputs, finance classification |
 | Spec | use case id, out-of-scope items, open questions, validation result |
 | User story | spec id, story text, journey step, data touched, acceptance criteria |
+| Decision | idea id, decision id, date, decision, reason, decided by, status, source |
 
 **Option A: files (recommended).** One folder per idea. It holds the markdown files, named `<idea_token>.<artifact type>.md`, and one state file with the gate results and selections. No database. This fits a conversational process whose outputs are already markdown.
 

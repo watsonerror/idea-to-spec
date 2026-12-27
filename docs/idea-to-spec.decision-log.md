@@ -1,6 +1,6 @@
-# Decision log
+# Decision log: idea-to-spec
 
-Decisions about this project, whether a person or an AI made them.
+Decisions about this project, whether a person or an AI made them. The rules for keeping this log are in [US-15](idea-to-spec.spec.md#us-15-keep-a-decision-log) of the spec.
 
 | ID | Date | Decision | Why | Decided by | Status | Source |
 |---|---|---|---|---|---|---|
@@ -12,7 +12,8 @@ Decisions about this project, whether a person or an AI made them.
 | D-6 | 2026-12-27 | Create one GitHub issue per user story. | Not stated. | Person: George | In effect | [Issues 1 to 14](https://github.com/watsonerror/idea-to-spec/issues) |
 | D-7 | 2026-12-27 | The spec is the source of truth for user stories. The issues are copies, so a story changes in the spec first. | The issues do not sync with the spec. | AI: Claude | In effect | [Issue 1](https://github.com/watsonerror/idea-to-spec/issues/1) |
 | D-8 | 2026-12-27 | Keep a log in `docs/` of decisions made by an AI or a person. | Not stated. | Person: George | In effect | This file |
-| D-9 | 2026-12-27 | Use one log for the whole project, named `decision-log.md`. | It is not generated for an idea, so the naming rule in D-2 does not apply. | AI: Claude | In effect | This file |
+| D-9 | 2026-12-27 | The skill keeps a decision log in the same way for every later project, and the spec says how. | Not stated. | Person: George | In effect | [US-15](idea-to-spec.spec.md#us-15-keep-a-decision-log) |
+| D-10 | 2026-12-27 | Make `decision-log` a fourth artifact type, so each idea has one log named `<idea_token>.decision-log.md`. The alternative was a section in the layers file. | The log follows the naming rule in D-2 and can keep growing after the spec is finished. | AI: Claude | In effect | [US-14](idea-to-spec.spec.md#us-14-name-every-generated-file-by-one-rule) |
 
 D-1 to D-5 were added from the existing docs. Their date is the day those docs were committed, so the decisions may be older.
 
