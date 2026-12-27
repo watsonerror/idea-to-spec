@@ -26,6 +26,7 @@ docs/
   idea-to-spec.layers.md
   idea-to-spec.use-case.md
   idea-to-spec.spec.md
+  decision-log.md
 ```
 
 | Path | What it is |
@@ -34,6 +35,7 @@ docs/
 | `docs/idea-to-spec.layers.md` | The process run on itself: gate results, layer 1, layer 2 and the technical review. |
 | `docs/idea-to-spec.use-case.md` | The use case for this process. |
 | `docs/idea-to-spec.spec.md` | The spec for this process: 14 user stories, out of scope, validation result and open questions. |
+| `docs/decision-log.md` | Decisions about this project, each marked as made by a person or an AI. |
 
 ## Using the skill
 
