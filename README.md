@@ -51,9 +51,24 @@ Then share an idea and ask for it to be developed. For example:
 
 The assistant asks follow-up questions, a few at a time, until each gate passes. It writes the use case, asks for a go/no-go decision, and writes the spec if the answer is to proceed. The layers record is saved from the start and the decision log from the first decision onward. All four are saved in your project's `docs/` folder and named as described below.
 
+### Updating an installed copy
+
+An installed copy doesn't follow this repo. When `SKILL.md` changes here, replace the copy wherever you installed it.
+
+| Where it's installed | How to update it |
+|---|---|
+| Your Claude account | Save the update card if Claude gives you one. Otherwise, delete the skill from your skills list, zip the `idea-to-spec` folder from this repo and upload the ZIP. [Claude's help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude) shows where to find these. |
+| Claude Code, signed in with that account | Nothing extra. It downloads your account's skills when a session starts. |
+| Claude Code, installed by hand | Replace the `idea-to-spec` folder in `~/.claude/skills/` (all your projects on that computer) or in the project's `.claude/skills/`. |
+| Another assistant | Replace the folder wherever that assistant loads skills from. |
+
+In Claude Code, a copy installed by hand is used instead of the account copy when you type `/idea-to-spec`. If you have both, update both or delete the one you installed by hand.
+
+To check which version you have, open the installed `SKILL.md` and compare it with the one in this repo.
+
 ## File location and naming
 
-Every generated file is saved as `docs/<idea_token>.<artifact_type>.md` in the project you are working in. The skill creates `docs/` if it doesn't exist, and uses another folder only if you ask for one.
+Every generated file is saved as `docs/<idea_token>.<artifact_type>.md` in the project you are working in. Ideas don't get folders of their own. The skill creates `docs/` if it doesn't exist, and uses another folder only if you ask for one.
 
 - **Idea token:** two to five lowercase words joined by hyphens, assigned when the idea is first captured and kept for the life of the idea. Letters, digits and hyphens only. No dots, because the dot separates the token from the artifact type.
 - **Artifact type:** one of `layers`, `use-case`, `spec` or `decision-log`.

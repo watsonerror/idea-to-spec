@@ -110,7 +110,7 @@ The records are the same in both options. The options differ in where they live.
 | User story | spec id, story text, journey step, data touched, operating requirements, acceptance criteria |
 | Decision | idea id, decision id, date, decision, reason, decided by, status, source |
 
-**Option A: files (recommended).** One folder per idea. It holds the markdown files, named `<idea_token>.<artifact type>.md`. The layers file holds the status, gate results and selections. No database. This fits a conversational process whose outputs are already markdown.
+**Option A: files (recommended).** Every idea's markdown files are saved directly in `docs/`, with no folder per idea. They are named `<idea_token>.<artifact type>.md`, so the idea token keeps them together. The layers file holds the status, gate results and selections. No database. This fits a conversational process whose outputs are already markdown.
 
 **Option B: tables.** The records above become tables in a database or a work-management tool. Better for reporting across many ideas. More to build and maintain.
 
