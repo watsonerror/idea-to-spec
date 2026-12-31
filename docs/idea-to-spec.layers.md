@@ -73,7 +73,7 @@ Steps are Supplied unless marked.
 2. The idea quality gate checks the four layer 1 slots and asks follow-up questions about the open ones.
 3. The submitter answers. The completed problem statement is played back and the submitter confirms it. (Playback is Generated.)
 4. The technical quality gate checks for a user journey, a data schema and the operating requirements: access, privacy, security and performance. (Operating requirements added 2026-12-31)
-5. If either is missing, the gate stays closed and asks follow-up questions. If the submitter defers to the AI, it generates solution and journey options and the submitter selects one. It then generates schema options for that journey and the submitter selects one. It proposes any operating requirement the submitter can't answer, and the submitter confirms it.
+5. If any is missing, the gate stays closed and asks follow-up questions. If the submitter defers to the AI, it generates solution and journey options and the submitter selects one. It then generates schema options for that journey and the submitter selects one. It proposes any operating requirement the submitter can't answer, and the submitter confirms it.
 6. A technical review of the chosen journey, schema and operating requirements produces a tech stack recommendation, unless the stack is already defined.
 7. The use case is generated in markdown.
 8. A person makes the go/no-go decision: proceed, park or drop. (Added 2026-12-31)
