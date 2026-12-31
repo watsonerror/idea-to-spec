@@ -4,7 +4,7 @@
 
 ## Description
 
-A conversational intake process that takes a raw idea through two quality gates. It asks follow-up questions until the problem statement and technical requirements are checkable. It then generates a use case with an ROI estimate and a spec with user stories.
+A conversational intake process that takes a raw idea through two quality gates. It asks follow-up questions until the problem statement and technical requirements are checkable. It then generates a use case with an ROI estimate and, once a person decides to proceed, a spec with user stories.
 
 ## Current situation
 
@@ -12,7 +12,7 @@ Generated from layer 1, not yet confirmed. Ideas arrive as free text with no che
 
 ## Desired state
 
-From layer 2. A submitter shares an idea and answers targeted follow-up questions. The process returns two markdown artifacts: a use case with value, ROI and finance classification, and a spec with user stories and an out-of-scope list. Where the submitter defers to the AI, it generates journey and schema options and the submitter selects one.
+From layer 2. A submitter shares an idea and answers targeted follow-up questions. The process returns a use case with value, ROI and finance classification. A person then decides to proceed, park or drop the idea. If they proceed, the process returns a spec with user stories and an out-of-scope list. Where the submitter defers to the AI, it generates journey and schema options and the submitter selects one.
 
 ## Value prop
 

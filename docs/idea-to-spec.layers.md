@@ -4,7 +4,12 @@ This file runs the idea through both quality gates and records layers 1 and 2. T
 
 **Idea token:** `idea-to-spec`
 
-**Status:** the idea quality gate is open on three of four slots. The technical quality gate passes on the user journey and is waiting on a schema selection.
+- **Status:** In progress
+- **Current step:** 2. Idea quality gate. Later steps were drafted ahead of the gate.
+- **Updated:** 2026-12-31
+- **Open questions:** listed at the end of [the spec](idea-to-spec.spec.md#open-questions-discovery-session), all for George
+
+The idea quality gate is open on three of four slots. The technical quality gate passes on the user journey. It is waiting on a schema selection and on the operating requirements.
 
 Each item is marked **Supplied** (you said it) or **Generated** (I filled it in and it needs your confirmation).
 
@@ -21,6 +26,7 @@ A layered process that takes a raw idea to a use case and then a spec.
 - The use case feeds a spec: user stories and what is out of scope. A discovery session with questions follows if the spec is still unclear after validation.
 - Generated files are named `<idea_token>.<artifact type>.md`.
 - Decisions made by a person or an AI are kept in a decision log for each project. (Added 2026-12-27)
+- A person makes a go/no-go decision after the use case, the technical gate also covers access, privacy, security and performance, and a parked idea can be resumed. (Suggested by the AI and accepted 2026-12-31)
 
 ## Idea quality gate
 
@@ -54,9 +60,10 @@ Candidate measures (Generated; pick, change or replace):
 |---|---|---|
 | User journey | Defined | Supplied. You described it step by step. |
 | Data schema | Two options below, none selected | Generated |
+| Operating requirements | Proposed below, not confirmed | Generated |
 | Tech stack | Recommendation below, not confirmed | Generated |
 
-**Gate result: passes once you select a schema option.**
+**Gate result: passes once you select a schema option and confirm the operating requirements.**
 
 ## Layer 2: user journey
 
@@ -65,12 +72,13 @@ Steps are Supplied unless marked.
 1. The submitter shares an idea in free text.
 2. The idea quality gate checks the four layer 1 slots and asks follow-up questions about the open ones.
 3. The submitter answers. The completed problem statement is played back and the submitter confirms it. (Playback is Generated.)
-4. The technical quality gate checks for a user journey and a data schema.
-5. If either is missing, the gate stays closed and asks follow-up questions. If the submitter defers to the AI, it generates solution and journey options and the submitter selects one. It then generates schema options for that journey and the submitter selects one.
-6. A technical review of the chosen journey and schema produces a tech stack recommendation, unless the stack is already defined.
+4. The technical quality gate checks for a user journey, a data schema and the operating requirements: access, privacy, security and performance. (Operating requirements added 2026-12-31)
+5. If either is missing, the gate stays closed and asks follow-up questions. If the submitter defers to the AI, it generates solution and journey options and the submitter selects one. It then generates schema options for that journey and the submitter selects one. It proposes any operating requirement the submitter can't answer, and the submitter confirms it.
+6. A technical review of the chosen journey, schema and operating requirements produces a tech stack recommendation, unless the stack is already defined.
 7. The use case is generated in markdown.
-8. The spec is generated from the technical requirements and the user journey: user stories and an out-of-scope list.
-9. The spec is validated. If it is still unclear, a discovery session with questions follows and the spec is updated.
+8. A person makes the go/no-go decision: proceed, park or drop. (Added 2026-12-31)
+9. If the decision is to proceed, the spec is generated from the technical requirements and the user journey: user stories and an out-of-scope list.
+10. The spec is validated. If it is still unclear, a discovery session with questions follows and the spec is updated.
 
 **At every step:** a decision made by the submitter, another person or the AI is added to the idea's decision log when it is made. (Supplied)
 
@@ -80,6 +88,8 @@ Steps are Supplied unless marked.
 
 - The stack is already defined, so step 6 records it and skips the recommendation. (Supplied)
 - The submitter can't answer a gate question, so the gate stays closed and the idea is parked with its open questions listed. (Generated)
+- A parked idea is resumed from the step where it stopped, and only its open questions are asked. (Added 2026-12-31)
+- The go/no-go decision is to drop the idea, so the process ends and the files are kept. (Added 2026-12-31)
 
 ## Layer 2: data schema (Generated, select one)
 
@@ -87,26 +97,38 @@ The records are the same in both options. The options differ in where they live.
 
 | Record | Key fields |
 |---|---|
-| Idea | id, idea token, submitter, raw text, date submitted, status |
+| Idea | id, idea token, submitter, raw text, date submitted, status, current step, last updated, reason, open questions, revisit trigger |
 | Problem statement | idea id, user, problem, solution (or "deferred"), results, analytics plan, verified flag per slot, source per slot |
 | Gate result | idea id, gate (idea or technical), status, questions asked, answers |
 | User journey | idea id, actor, trigger, steps, exceptions, end state, source, selected flag |
 | Data schema | idea id, records and fields, system of record, source, selected flag |
+| Operating requirement | idea id, requirement id, area (access, privacy, security or performance), requirement, source |
 | Technical review | idea id, findings, stack recommendation, stack source |
 | Use case | idea id, the eight headings, ROI inputs, finance classification |
+| Go/no-go | idea id, recommendation, decision (proceed, park or drop), reason, decided by, date |
 | Spec | use case id, out-of-scope items, open questions, validation result |
-| User story | spec id, story text, journey step, data touched, acceptance criteria |
+| User story | spec id, story text, journey step, data touched, operating requirements, acceptance criteria |
 | Decision | idea id, decision id, date, decision, reason, decided by, status, source |
 
-**Option A: files (recommended).** One folder per idea. It holds the markdown files, named `<idea_token>.<artifact type>.md`, and one state file with the gate results and selections. No database. This fits a conversational process whose outputs are already markdown.
+**Option A: files (recommended).** One folder per idea. It holds the markdown files, named `<idea_token>.<artifact type>.md`. The layers file holds the status, gate results and selections. No database. This fits a conversational process whose outputs are already markdown.
 
 **Option B: tables.** The records above become tables in a database or a work-management tool. Better for reporting across many ideas. More to build and maintain.
+
+## Layer 2: operating requirements (Generated, confirm or change)
+
+| ID | Area | Requirement |
+|---|---|---|
+| OR-1 | Access | Anyone who can open the project's `docs/` folder can read its ideas. The skill adds no access control of its own. |
+| OR-2 | Access | Only a person can make the go/no-go decision. The AI recommends. |
+| OR-3 | Privacy | Generated files hold only the personal details the idea needs, such as the name or role of whoever made a decision. |
+| OR-4 | Security | Generated files never contain passwords, keys or other credentials. |
+| OR-5 | Performance | Each round asks three questions or fewer. |
 
 ## Technical review and stack recommendation (Generated)
 
 **Findings:**
 
-- The journey is a conversation with two gates and two generated documents.
+- The journey is a conversation with two gates, one go/no-go decision and two generated documents.
 - The idea requires no integrations.
 - Idea volume is unknown, so the case for Option B can't be judged yet.
 
