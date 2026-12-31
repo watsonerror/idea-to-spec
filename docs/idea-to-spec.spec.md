@@ -173,7 +173,7 @@ As the spec owner, I want every generated file named `<idea_token>.<artifact_typ
 - **Data:** Idea, Use case, Spec, Decision
 - **Acceptance criteria:**
   - Every file the process generates is named `<idea_token>.<artifact_type>.md`.
-  - Every file is saved directly in `docs/`, at the top level of the project the process is used in. The folder is created if it doesn't exist. Another folder is used only if the user asks for one.
+  - Every file is saved directly in `docs/`, at the top level of the project the process is used in. Ideas don't get folders of their own. The folder is created if it doesn't exist. Another folder is used only if the user asks for one.
   - The idea token is two to five lowercase words joined by hyphens. It uses letters, digits and hyphens only, with no dots.
   - The token is assigned when the idea is first captured, is unique to that idea and does not change afterwards.
   - The artifact type is one of `layers`, `use-case`, `spec` or `decision-log`.
@@ -275,7 +275,7 @@ Questions 1 to 3 close the idea quality gate. Questions 5 and 8 close the techni
 2. What does it take today to get from idea to use case and spec (elapsed time, rounds of clarification), and where does that number come from?
 3. What measurable result defines success, by when, and who owns the measurement?
 4. Is a tech stack already set, or do you accept the recommendation (prompt or skill with file storage)?
-5. Schema: Option A (files) or Option B (tables)?
+5. Schema: Option A (files in `docs/`) or Option B (tables)?
 6. Who performs the technical review: the AI, a person, or the AI with a person signing off?
 7. Who attends the discovery session: the submitter, the build team, or both?
 8. Do you confirm the operating requirements for this process (OR-1 to OR-5 in the layers file)?
